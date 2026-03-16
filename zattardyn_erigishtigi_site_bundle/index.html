@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заттардың ерігіштігі</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#fff; --ink:#21324d; --muted:#5e6f8c; --line:#d9e3f1;
+      --brand:#2563eb; --brand2:#7c3aed; --ok:#16a34a; --bad:#dc2626; --soft:#eef4ff;
+      --shadow:0 12px 28px rgba(25,42,70,.10);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;color:var(--ink);
+      background:linear-gradient(180deg,#edf4ff 0%,#f9fbff 100%);}
+    .wrap{width:min(1160px,94%);margin:0 auto;padding:20px 0 40px}
+    .hero{background:linear-gradient(135deg,#dbeafe,#f3e8ff);border:1px solid var(--line);
+      border-radius:24px;box-shadow:var(--shadow);padding:24px;margin-bottom:18px;}
+    h1,h2,h3{margin-top:0}
+    .sub{color:var(--muted)}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+    .nav button, .btn{border:none;cursor:pointer;font-weight:700;border-radius:14px;padding:12px 18px;
+      background:#173a76;color:white;box-shadow:var(--shadow);}
+    .nav button.active{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+    .page{display:none} .page.active{display:block}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;}
+    .viewer{background:linear-gradient(180deg,#fff,#f7faff);border:1px solid var(--line);border-radius:20px;padding:16px;}
+    .viewer-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+    .viewer-stage{background:#0f172a;border-radius:18px;padding:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
+    .viewer-stage img{width:100%;height:auto;border-radius:10px;display:block;background:#fff;}
+    .viewer-controls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0 6px;}
+    .viewer-controls button{border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;background:#1d4ed8;color:#fff;}
+    .thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px;max-height:360px;overflow:auto;padding-right:4px;}
+    .thumb{width:100%;border:2px solid #d6e2f5;border-radius:12px;cursor:pointer;background:#fff;display:block;}
+    .thumb.active{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15);}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--soft);color:#294a83;font-size:13px;font-weight:700;margin:3px 6px 3px 0;}
+    .info-list{display:grid;gap:12px}
+    .info-item{background:#fbfdff;border:1px solid var(--line);border-radius:18px;padding:14px;}
+    .statement{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fbfdff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;}
+    .tf-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .tf-buttons button{border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .true-btn{background:#dcfce7;color:#166534} .false-btn{background:#fee2e2;color:#991b1b}
+    .tf-result{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+    .correct{background:#dcfce7;color:#166534;display:block} .incorrect{background:#fee2e2;color:#991b1b;display:block}
+    .progress{width:100%;height:12px;background:#e9eff9;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.25s ease}
+    .qbox{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fbfdff;margin-bottom:14px;}
+    .option{display:block;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:9px 0;background:white;cursor:pointer;}
+    .summary{background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;}
+    .two-col{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .small{font-size:14px;color:var(--muted)}
+    @media(max-width:900px){.grid,.two-col{grid-template-columns:1fr}}
+    @media(max-width:640px){.statement{grid-template-columns:1fr} .viewer-controls{justify-content:stretch}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Заттардың ерігіштігі</h1>
+      <p class="sub">Интерактивті сайт: презентация тікелей ашылады, шындық/жалған тапсырмалары және тест.</p>
+      <div class="nav">
+        <button class="tab-btn active" onclick="showPage('page1', this)">1-бет: Презентация және ақпарат</button>
+        <button class="tab-btn" onclick="showPage('page2', this)">2-бет: Шындық / жалған</button>
+        <button class="tab-btn" onclick="showPage('page3', this)">3-бет: Тест</button>
+      </div>
+    </section>
+
+    <section id="page1" class="page active">
+      <div class="grid">
+        <div class="card">
+          <h2>Презентация</h2>
+          <div class="viewer">
+            <div class="viewer-top">
+              <div>
+                <strong id="slideTitle">Слайд 1 / 23</strong>
+                <div class="small">Жіберілген презентация сайттың ішінде тікелей көрсетіледі.</div>
+              </div>
+              <div class="small">Файл: 47-48-Заттардың ерігіштігі.pptx</div>
+            </div>
+
+            <div class="viewer-stage">
+              <img id="mainSlide" src="47-48-Заттардың ерігіштігі/slide-1.png" alt="Презентация слайды">
+            </div>
+
+            <div class="viewer-controls">
+              <button onclick="prevSlide()">← Алдыңғы</button>
+              <button onclick="nextSlide()">Келесі →</button>
+            </div>
+
+            <div class="thumb-grid" id="thumbGrid">
+              <img src="47-48-Заттардың ерігіштігі/slide-1.png" class="thumb" onclick="showSlide(0)" alt="Слайд 1">
+<img src="47-48-Заттардың ерігіштігі/slide-2.png" class="thumb" onclick="showSlide(1)" alt="Слайд 2">
+<img src="47-48-Заттардың ерігіштігі/slide-3.png" class="thumb" onclick="showSlide(2)" alt="Слайд 3">
+<img src="47-48-Заттардың ерігіштігі/slide-4.png" class="thumb" onclick="showSlide(3)" alt="Слайд 4">
+<img src="47-48-Заттардың ерігіштігі/slide-5.png" class="thumb" onclick="showSlide(4)" alt="Слайд 5">
+<img src="47-48-Заттардың ерігіштігі/slide-6.png" class="thumb" onclick="showSlide(5)" alt="Слайд 6">
+<img src="47-48-Заттардың ерігіштігі/slide-7.png" class="thumb" onclick="showSlide(6)" alt="Слайд 7">
+<img src="47-48-Заттардың ерігіштігі/slide-8.png" class="thumb" onclick="showSlide(7)" alt="Слайд 8">
+<img src="47-48-Заттардың ерігіштігі/slide-9.png" class="thumb" onclick="showSlide(8)" alt="Слайд 9">
+<img src="47-48-Заттардың ерігіштігі/slide-10.png" class="thumb" onclick="showSlide(9)" alt="Слайд 10">
+<img src="47-48-Заттардың ерігіштігі/slide-11.png" class="thumb" onclick="showSlide(10)" alt="Слайд 11">
+<img src="47-48-Заттардың ерігіштігі/slide-12.png" class="thumb" onclick="showSlide(11)" alt="Слайд 12">
+<img src="47-48-Заттардың ерігіштігі/slide-13.png" class="thumb" onclick="showSlide(12)" alt="Слайд 13">
+<img src="47-48-Заттардың ерігіштігі/slide-14.png" class="thumb" onclick="showSlide(13)" alt="Слайд 14">
+<img src="47-48-Заттардың ерігіштігі/slide-15.png" class="thumb" onclick="showSlide(14)" alt="Слайд 15">
+<img src="47-48-Заттардың ерігіштігі/slide-16.png" class="thumb" onclick="showSlide(15)" alt="Слайд 16">
+<img src="47-48-Заттардың ерігіштігі/slide-17.png" class="thumb" onclick="showSlide(16)" alt="Слайд 17">
+<img src="47-48-Заттардың ерігіштігі/slide-18.png" class="thumb" onclick="showSlide(17)" alt="Слайд 18">
+<img src="47-48-Заттардың ерігіштігі/slide-19.png" class="thumb" onclick="showSlide(18)" alt="Слайд 19">
+<img src="47-48-Заттардың ерігіштігі/slide-20.png" class="thumb" onclick="showSlide(19)" alt="Слайд 20">
+<img src="47-48-Заттардың ерігіштігі/slide-21.png" class="thumb" onclick="showSlide(20)" alt="Слайд 21">
+<img src="47-48-Заттардың ерігіштігі/slide-22.png" class="thumb" onclick="showSlide(21)" alt="Слайд 22">
+<img src="47-48-Заттардың ерігіштігі/slide-23.png" class="thumb" onclick="showSlide(22)" alt="Слайд 23">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Жалпы ақпарат</h2>
+          <div class="info-list">
+            <div class="info-item">
+              <h3>Ерігіштік деген не?</h3>
+              <p>Ерігіштік — заттың белгілі бір температурада еріткіште еру қабілеті. Көбіне ол 100 г суға қанша зат еритінімен көрсетіледі.</p>
+            </div>
+            <div class="info-item">
+              <h3>Негізгі ұғымдар</h3>
+              <span class="pill">Қанықпаған ерітінді</span>
+              <span class="pill">Қаныққан ерітінді</span>
+              <span class="pill">Аса қаныққан ерітінді</span>
+              <p>Қанықпаған ерітінді әлі зат еріте алады. Қаныққан ерітіндіде еру шегіне жетеді. Аса қаныққан ерітінді тұрақсыз болады.</p>
+            </div>
+            <div class="info-item">
+              <h3>Температура әсері</h3>
+              <p>Көптеген қатты заттар үшін температура артқан сайын ерігіштік өседі. Ал газдардың ерігіштігі көбіне керісінше төмендейді.</p>
+            </div>
+            <div class="info-item">
+              <h3>Өмірдегі мысалдар</h3>
+              <p>Қанттың шайда еруі, теңіз суынан тұз алу, жуғыш заттардың жылы суда жақсы еруі, газдалған сусындардың салқын сақталуы — бәрі ерігіштік құбылысымен байланысты.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page2" class="page">
+      <div class="card">
+        <h2>Шындық / жалған — 10 тапсырма</h2>
+        <p class="sub">Әр пікір бойынша «Шындық» немесе «Жалған» таңдаңыз.</p>
+        <div id="tfContainer"></div>
+        <div class="summary" id="tfSummary">Жауап беруді бастаңыз.</div>
+      </div>
+    </section>
+
+    <section id="page3" class="page">
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <h2>Тест тапсырмасы</h2>
+            <p class="sub">Қиындығы: орташа-жоғары. Барлығы 10 сұрақ.</p>
+          </div>
+          <div>
+            <button class="btn" onclick="gradeQuiz()">Нәтижені шығару</button>
+            <button class="btn" onclick="renderQuiz()" style="background:#475569">Қайта бастау</button>
+          </div>
+        </div>
+        <div class="progress" style="margin:12px 0 18px;"><div class="bar" id="quizBar"></div></div>
+        <div id="quizContainer"></div>
+        <div class="summary" id="quizSummary">Жауаптарды таңдаңыз.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showPage(id, btn){
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+    }
+
+    const slides = [
+      '47-48-Заттардың ерігіштігі/slide-1.png',
+      '47-48-Заттардың ерігіштігі/slide-2.png',
+      '47-48-Заттардың ерігіштігі/slide-3.png',
+      '47-48-Заттардың ерігіштігі/slide-4.png',
+      '47-48-Заттардың ерігіштігі/slide-5.png',
+      '47-48-Заттардың ерігіштігі/slide-6.png',
+      '47-48-Заттардың ерігіштігі/slide-7.png',
+      '47-48-Заттардың ерігіштігі/slide-8.png',
+      '47-48-Заттардың ерігіштігі/slide-9.png',
+      '47-48-Заттардың ерігіштігі/slide-10.png',
+      '47-48-Заттардың ерігіштігі/slide-11.png',
+      '47-48-Заттардың ерігіштігі/slide-12.png',
+      '47-48-Заттардың ерігіштігі/slide-13.png',
+      '47-48-Заттардың ерігіштігі/slide-14.png',
+      '47-48-Заттардың ерігіштігі/slide-15.png',
+      '47-48-Заттардың ерігіштігі/slide-16.png',
+      '47-48-Заттардың ерігіштігі/slide-17.png',
+      '47-48-Заттардың ерігіштігі/slide-18.png',
+      '47-48-Заттардың ерігіштігі/slide-19.png',
+      '47-48-Заттардың ерігіштігі/slide-20.png',
+      '47-48-Заттардың ерігіштігі/slide-21.png',
+      '47-48-Заттардың ерігіштігі/slide-22.png',
+      '47-48-Заттардың ерігіштігі/slide-23.png'
+    ];
+    let currentSlide = 0;
+
+    function showSlide(index){
+      if(index < 0) index = slides.length - 1;
+      if(index >= slides.length) index = 0;
+      currentSlide = index;
+      document.getElementById('mainSlide').src = slides[index];
+      document.getElementById('slideTitle').textContent = `Слайд ${index + 1} / ${slides.length}`;
+      document.querySelectorAll('.thumb').forEach((img, i) => img.classList.toggle('active', i === index));
+    }
+    function prevSlide(){ showSlide(currentSlide - 1); }
+    function nextSlide(){ showSlide(currentSlide + 1); }
+
+    const tfQuestions = [
+      {text:'Ерігіштік заттың белгілі температурада еріткіште еру қабілетін сипаттайды.', answer:true, explain:'Бұл анықтама дұрыс.'},
+      {text:'Қанықпаған ерітіндіге тағы зат қоссаңыз, ол мүлде ерімейді.', answer:false, explain:'Қанықпаған ерітінді әлі де зат еріте алады.'},
+      {text:'Көптеген қатты заттар үшін температура артса, ерігіштік те артады.', answer:true, explain:'Жалпы заңдылық осылай.'},
+      {text:'Газдардың суда ерігіштігі температура артқанда жоғарылайды.', answer:false, explain:'Көп газдар үшін температура артқанда ерігіштік төмендейді.'},
+      {text:'Аса қаныққан ерітінді тұрақты жүйе болып саналады.', answer:false, explain:'Ол тұрақсыз, кристалдануы мүмкін.'},
+      {text:'Буландыру арқылы ерітіндіден еріген затты бөліп алуға болады.', answer:true, explain:'Су буланып, қатты зат қалады.'},
+      {text:'Қаныққан ерітіндіде белгілі температурада заттың ең көп мөлшері еріген.', answer:true, explain:'Дұрыс сипаттама.'},
+      {text:'Газдалған сусынды салқындату газдың ішінде жақсы сақталуына көмектеседі.', answer:true, explain:'Төмен температура газдың ерігіштігін арттырады.'},
+      {text:'Ерігіштік пен еру жылдамдығы бірдей ұғым.', answer:false, explain:'Бұлар екі түрлі ұғым.'},
+      {text:'100 г судағы еріген зат мөлшері ерігіштікті салыстыруға ыңғайлы өлшем.', answer:true, explain:'Сол үшін анықтамалықтарда жиі 100 г су алынады.'}
+    ];
+
+    let tfScore = 0, tfAnswered = 0;
+    function renderTF(){
+      const container = document.getElementById('tfContainer');
+      container.innerHTML = '';
+      tfScore = 0; tfAnswered = 0;
+      tfQuestions.forEach((q, i) => {
+        const box = document.createElement('div');
+        box.className = 'statement';
+        box.innerHTML = `
+          <div>
+            <strong>${i+1}. ${q.text}</strong>
+            <div id="tfResult${i}" class="tf-result"></div>
+          </div>
+          <div class="tf-buttons">
+            <button class="true-btn" onclick="checkTF(${i}, true, this)">Шындық</button>
+            <button class="false-btn" onclick="checkTF(${i}, false, this)">Жалған</button>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+      document.getElementById('tfSummary').textContent = 'Жауап беруді бастаңыз.';
+    }
+
+    function checkTF(index, value, btn){
+      const parent = btn.parentElement;
+      if (parent.dataset.done === '1') return;
+      parent.dataset.done = '1';
+      const result = document.getElementById('tfResult'+index);
+      const q = tfQuestions[index];
+      tfAnswered++;
+      if(value === q.answer){
+        tfScore++;
+        result.className = 'tf-result correct';
+        result.innerHTML = '✅ Дұрыс. ' + q.explain;
+      } else {
+        result.className = 'tf-result incorrect';
+        result.innerHTML = '❌ Қате. ' + q.explain;
+      }
+      Array.from(parent.querySelectorAll('button')).forEach(b=>b.disabled=true);
+      document.getElementById('tfSummary').innerHTML = `<strong>Нәтиже:</strong> ${tfScore} / ${tfAnswered}`;
+      if(tfAnswered === tfQuestions.length){
+        document.getElementById('tfSummary').innerHTML = `<strong>Қорытынды нәтиже:</strong> ${tfScore} / ${tfQuestions.length}`;
+      }
+    }
+
+    const quizQuestions = [
+      {
+        q:'50°C-та 100 г суда 84 г тұз, ал 20°C-та 32 г тұз ериді. 50°C-та қаныққан ерітінді дайындалып, 20°C-қа дейін салқындатылса, қанша грамм тұз кристалданады?',
+        options:['42 г','52 г','32 г','84 г'], correct:1, explain:'84 - 32 = 52 г'
+      },
+      {
+        q:'Қай ерітіндіде сол температурада қосымша зат ең оңай ериді?',
+        options:['Қанықпаған','Қаныққан','Аса қаныққан','Кристалл ерітінді'], correct:0, explain:'Қанықпаған ерітінді әлі де зат еріте алады.'
+      },
+      {
+        q:'Газдардың сұйықтықтағы ерігіштігін арттыратын жағдайды таңдаңыз.',
+        options:['Жоғары температура, төмен қысым','Төмен температура, жоғары қысым','Жоғары температура, жоғары қысым','Төмен температура, төмен қысым'], correct:1, explain:'Газдар үшін төмен температура және жоғары қысым тиімді.'
+      },
+      {
+        q:'100 г суда заттың ерігіштігі 25 г болса, 300 г суда ең көп қанша зат ериді?',
+        options:['25 г','50 г','75 г','100 г'], correct:2, explain:'25 × 3 = 75 г'
+      },
+      {
+        q:'Еру жылдамдығын арттырып, бірақ шекті ерігіштікті айтарлықтай өзгертпейтін фактор қайсы?',
+        options:['Араластыру','Температураны төмендету','Еріткішті азайту','Қысымды күрт төмендету'], correct:0, explain:'Араластыру еру жылдамдығын күшейтеді.'
+      },
+      {
+        q:'Қаныққан ерітіндіден еріген затты бөліп алудың қолайлы тәсілі қайсы?',
+        options:['Мұздату','Буландыру','Тек шайқау','Қысымды азайту'], correct:1, explain:'Еріткіш буланса, еріген зат қалады.'
+      },
+      {
+        q:'Қай тұжырым дұрыс?',
+        options:['Ерігіштік пен еру жылдамдығы бір ұғым','Температура қатты заттарға еш әсер етпейді','Көптеген қатты заттар үшін температура артқанда ерігіштік өседі','Газдардың ерігіштігі температура артқанда өседі'], correct:2, explain:'Қатты заттар үшін жалпы заңдылық осы.'
+      },
+      {
+        q:'100 г ерітіндіде 20 г еріген зат болса, еріткіштің массасы қанша?',
+        options:['20 г','40 г','80 г','120 г'], correct:2, explain:'100 - 20 = 80 г'
+      },
+      {
+        q:'Аса қаныққан ерітінді көбінесе қалай алынады?',
+        options:['Қаныққан ерітіндіні қыздырып, кейін жай салқындату арқылы','Ерітіндіге су қоса беру арқылы','Ерітіндіні сүзу арқылы','Қысымды азайту арқылы'], correct:0, explain:'Жылыда көбірек ерітіп, кейін салқындатады.'
+      },
+      {
+        q:'Егер 100 г суда 30 г зат еритін болса, 45 г қосылғанда ерімей қалатын зат массасы қанша?',
+        options:['10 г','15 г','20 г','30 г'], correct:1, explain:'45 - 30 = 15 г'
+      }
+    ];
+
+    function renderQuiz(){
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      quizQuestions.forEach((q, i) => {
+        const box = document.createElement('div');
+        box.className = 'qbox';
+        box.innerHTML = `
+          <h3>${i+1}. ${q.q}</h3>
+          ${q.options.map((opt, idx)=>`
+            <label class="option">
+              <input type="radio" name="quiz${i}" value="${idx}" onchange="updateBar()">
+              ${opt}
+            </label>
+          `).join('')}
+          <div class="sub" id="exp${i}" style="display:none;margin-top:10px;"></div>
+        `;
+        container.appendChild(box);
+      });
+      document.getElementById('quizSummary').textContent = 'Жауаптарды таңдаңыз.';
+      updateBar();
+    }
+
+    function updateBar(){
+      const answered = quizQuestions.filter((_,i)=>document.querySelector(`input[name="quiz${i}"]:checked`)).length;
+      document.getElementById('quizBar').style.width = Math.round(answered/quizQuestions.length*100) + '%';
+    }
+
+    function gradeQuiz(){
+      let score = 0;
+      quizQuestions.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="quiz${i}"]:checked`);
+        const exp = document.getElementById('exp'+i);
+        exp.style.display = 'block';
+        if(chosen && Number(chosen.value) === q.correct){
+          score++;
+          exp.innerHTML = '✅ Дұрыс. ' + q.explain;
+          exp.style.color = '#166534';
+        } else {
+          exp.innerHTML = '❌ Қате. Дұрыс жауап: <strong>' + q.options[q.correct] + '</strong>. ' + q.explain;
+          exp.style.color = '#991b1b';
+        }
+      });
+      let level = 'Қайталау қажет';
+      if(score >= 9) level = 'Өте жақсы';
+      else if(score >= 7) level = 'Жақсы';
+      else if(score >= 5) level = 'Қанағаттанарлық';
+      document.getElementById('quizSummary').innerHTML = `<strong>Нәтиже:</strong> ${score} / ${quizQuestions.length}<br><strong>Деңгей:</strong> ${level}`;
+      updateBar();
+    }
+
+    renderTF();
+    renderQuiz();
+    showSlide(0);
+  </script>
+</body>
+</html>
